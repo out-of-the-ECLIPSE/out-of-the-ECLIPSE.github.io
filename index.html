@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Out of the ECLIPSE: Maintaining Edited Target Appearance Across Disappearance Interval</title>
+  <meta name="description" content="ECLIPSE is a training-free method for text-guided video editing across occlusions and other intervals when the target is out of view.">
+  <meta name="author" content="Bingzheng Qu, Junpeng Jiang, Xuefeng Bai, Kehai Chen">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Out of the ECLIPSE: Maintaining Edited Target Appearance Across Disappearance Interval">
+  <meta property="og:description" content="ECLIPSE is a training-free method for text-guided video editing across occlusions and other intervals when the target is out of view.">
+  <meta property="og:image" content="static/images/social-preview.webp">
+  <meta property="og:image:alt" content="Magenta-and-ivory paper block, edited with ECLIPSE">
+  <meta name="citation_title" content="Out of the ECLIPSE: Maintaining Edited Target Appearance Across Disappearance Interval">
+  <meta name="citation_author" content="Bingzheng Qu">
+  <meta name="citation_author" content="Junpeng Jiang">
+  <meta name="citation_author" content="Xuefeng Bai">
+  <meta name="citation_author" content="Kehai Chen">
+  <meta name="citation_pdf_url" content="static/pdfs/paper.pdf">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="static/images/eclipse.png">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Out of the ECLIPSE: Maintaining Edited Target Appearance Across Disappearance Interval", "description": "ECLIPSE is a training-free method for text-guided video editing across occlusions and other intervals when the target is out of view.", "author": [{"@type": "Person", "name": "Bingzheng Qu", "affiliation": {"@type": "Organization", "name": "Harbin Institute of Technology, Shenzhen"}}, {"@type": "Person", "name": "Junpeng Jiang", "affiliation": {"@type": "Organization", "name": "Harbin Institute of Technology, Shenzhen"}}, {"@type": "Person", "name": "Xuefeng Bai", "affiliation": {"@type": "Organization", "name": "Harbin Institute of Technology, Shenzhen"}}, {"@type": "Person", "name": "Kehai Chen", "affiliation": {"@type": "Organization", "name": "Harbin Institute of Technology, Shenzhen"}}]}</script>
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Project navigation">
+    <div class="page-width">
+      <a class="wordmark" href="#top"><img src="static/images/eclipse.png" width="24" height="24" alt="">ECLIPSE</a>
+      <div class="navigation-links">
+        <a href="#method">Method</a><a href="#results">Editing results</a><a href="#comparisons">Comparisons</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main">
+    <header class="hero publication-hero" id="top">
+      <div class="page-width">
+        <h1 class="publication-title">
+          <span class="title-lead">Out of the ECLIPSE</span>
+          <span class="title-rest">Maintaining Edited Target Appearance Across Disappearance Interval</span>
+        </h1>
+        <ul class="publication-authors" aria-label="Authors"><li>Bingzheng Qu,</li><li>Junpeng Jiang,</li><li>Xuefeng Bai,</li><li>Kehai Chen<sup aria-describedby="corresponding-author">*</sup></li></ul>
+        <p class="publication-affiliation">Harbin Institute of Technology, Shenzhen</p>
+        <p class="author-note" id="corresponding-author">* Corresponding author</p>
+        <div class="publication-links">
+          <a class="button is-rounded primary-link" href="static/pdfs/paper.pdf">
+            <img src="static/images/pdf.svg" width="18" height="18" alt="">
+            Paper
+          </a>
+          <a class="button is-rounded secondary-link" href="static/pdfs/supplementary.pdf">
+            <img src="static/images/pdf.svg" width="18" height="18" alt="">
+            Appendix
+          </a>
+          <a class="button is-rounded secondary-link" href="https://github.com/frost-crane/ECLIPSE">
+            <img src="static/images/github.svg" width="18" height="18" alt="">
+            Code
+          </a>
+          <a class="button is-rounded secondary-link" href="https://huggingface.co/datasets/cranefrost/DaRbench">
+            <img src="static/images/hugging-face.svg" width="18" height="18" alt="">
+            Dataset
+          </a>
+        </div>
+      </div>
+    </header>
+    
+    <section class="teaser page-width" aria-label="Featured editing result">
+      <div class="teaser-media" data-sync="hero" aria-describedby="featured-caption">
+        <div class="teaser-pair"><figure class="teaser-frame"><figcaption class="video-label">Input video</figcaption><video src="static/videos/gallery/archive-gfvtx21c/input.mp4" poster="static/videos/gallery/archive-gfvtx21c/input.webp" width="512" height="512" aria-label="Magenta-and-ivory paper block / Input video" preload="metadata" muted playsinline loop controls ></video></figure><figure class="teaser-frame"><figcaption class="video-label">ECLIPSE</figcaption><video src="static/videos/gallery/archive-gfvtx21c/edit.mp4" poster="static/videos/gallery/archive-gfvtx21c/edit.webp" width="512" height="512" aria-label="Magenta-and-ivory paper block / ECLIPSE" preload="metadata" muted playsinline loop controls ></video></figure></div>
+        <div class="sync-controls embedded-controls">
+          <button class="playback-toggle" type="button" data-play aria-label="Play" title="Play"></button>
+          <span class="local-status sr-only" role="status"></span>
+        </div>
+      </div>
+      <p class="teaser-caption" id="featured-caption"><strong>Magenta-and-ivory paper block.</strong></p>
+    </section>
+    <section class="content-section tinted abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="reading-width">
+        <h2 id="abstract-title" class="section-title">Abstract</h2>
+        <p>Text-guided video edits can drift when the target disappears behind an occluder or leaves the frame. ECLIPSE uses a pretrained image diffusion model, a text prompt and aligned target masks to maintain the edited target’s appearance when it reappears. It builds separate caches for the background and the visible target, then propagates features using source-frame correspondences across the gap. DaRBench and Cross-Gap Consistency measure how well editors preserve target appearance and carry out the requested edit across disappearance intervals.</p>
+      </div>
+    </section>
+    <section class="content-section page-width" id="method" aria-labelledby="method-title">
+      <h2 class="section-title" id="method-title">Method</h2>
+      <p class="section-intro">ECLIPSE inverts the source frames and samples separate background and target-visible keyframes at each denoising step. Correspondences in the source features guide region-specific propagation, so the returning target can reuse appearance from visible observations across the gap.</p>
+      <figure class="method-figure">
+        <a href="static/images/method.webp" aria-label="Open the full-size method figure">
+          <img src="static/images/method.webp" width="1850" height="778" loading="lazy" alt="ECLIPSE pipeline showing DDIM inversion, separate background and target keyframe caches, and region-specific feature propagation across a disappearance interval">
+        </a>
+        <figcaption class="method-caption">ECLIPSE reuses visible-target features on both sides of disappearance while propagating background features through a separate cache.</figcaption>
+      </figure>
+      <div class="method-details">
+        <div><h3>DaRBench</h3><p>308 videos with frame-aligned target masks, including a fixed set of 100 clips for the main benchmark.</p></div>
+        <div><h3>Cross-Gap Consistency</h3><p>CGC measures the stability of edited appearance and the strength of the requested edit across the gap.</p></div>
+      </div>
+    </section>
+    <section class="content-section tinted" id="results" aria-labelledby="results-title">
+      <div class="page-width">
+        <h2 class="section-title" id="results-title">Editing results</h2>
+        <p class="section-intro">The gallery plays ECLIPSE outputs. Hover over any video or choose <strong>Show input</strong> to see the source clip.</p>
+        <div class="edit-grid" data-count="3">
+        <article class="edit-card" data-view="edit" aria-labelledby="archive-gfvtx21c-title">
+          <div class="clip-stage">
+            <video src="static/videos/gallery/archive-gfvtx21c/edit.mp4" poster="static/videos/gallery/archive-gfvtx21c/edit.webp" width="512" height="512" aria-label="Magenta-and-ivory paper block / ECLIPSE" preload="none" muted playsinline loop controls data-media="edit"></video><video src="static/videos/gallery/archive-gfvtx21c/input.mp4" poster="static/videos/gallery/archive-gfvtx21c/input.webp" width="512" height="512" aria-label="Magenta-and-ivory paper block / Input video" preload="none" muted playsinline loop controls data-media="input"></video>
+            <span class="video-label clip-view" aria-hidden="true">ECLIPSE</span>
+            <div class="embedded-controls clip-controls" aria-label="Magenta-and-ivory paper block controls">
+              <button type="button" class="clip-switch" data-view-toggle>Show input</button>
+              <button class="playback-toggle" type="button" data-clip-play aria-label="Play" title="Play"></button>
+              <span class="local-status sr-only" role="status"></span>
+            </div>
+          </div>
+          <div class="edit-copy">
+            <h3 id="archive-gfvtx21c-title">Magenta-and-ivory paper block</h3>
+            <p class="edit-prompt"><strong>Prompt.</strong> a vivid purple rectangular booklet with its printed red motif lying on a desk beside a keyboard, photorealistic, consistent appearance</p>
+          </div>
+        </article>
+        <article class="edit-card" data-view="edit" aria-labelledby="archive-15sdvu6y-title">
+          <div class="clip-stage">
+            <video src="static/videos/gallery/archive-15sdvu6y/edit.mp4" poster="static/videos/gallery/archive-15sdvu6y/edit.webp" width="512" height="512" aria-label="Crimson-glazed bites / ECLIPSE" preload="none" muted playsinline loop controls data-media="edit"></video><video src="static/videos/gallery/archive-15sdvu6y/input.mp4" poster="static/videos/gallery/archive-15sdvu6y/input.webp" width="512" height="512" aria-label="Crimson-glazed bites / Input video" preload="none" muted playsinline loop controls data-media="input"></video>
+            <span class="video-label clip-view" aria-hidden="true">ECLIPSE</span>
+            <div class="embedded-controls clip-controls" aria-label="Crimson-glazed bites controls">
+              <button type="button" class="clip-switch" data-view-toggle>Show input</button>
+              <button class="playback-toggle" type="button" data-clip-play aria-label="Play" title="Play"></button>
+              <span class="local-status sr-only" role="status"></span>
+            </div>
+          </div>
+          <div class="edit-copy">
+            <h3 id="archive-15sdvu6y-title">Crimson-glazed bites</h3>
+            <p class="edit-prompt"><strong>Prompt.</strong> a piece of food coated with vivid purple icing in a takeout food tray beside chopsticks, photorealistic, consistent appearance</p>
+          </div>
+        </article>
+        <article class="edit-card" data-view="edit" aria-labelledby="archive-fc455e73-title">
+          <div class="clip-stage">
+            <video src="static/videos/gallery/archive-fc455e73/edit.mp4" poster="static/videos/gallery/archive-fc455e73/edit.webp" width="512" height="512" aria-label="Purple pigeon / ECLIPSE" preload="none" muted playsinline loop controls data-media="edit"></video><video src="static/videos/gallery/archive-fc455e73/input.mp4" poster="static/videos/gallery/archive-fc455e73/input.webp" width="512" height="512" aria-label="Purple pigeon / Input video" preload="none" muted playsinline loop controls data-media="input"></video>
+            <span class="video-label clip-view" aria-hidden="true">ECLIPSE</span>
+            <div class="embedded-controls clip-controls" aria-label="Purple pigeon controls">
+              <button type="button" class="clip-switch" data-view-toggle>Show input</button>
+              <button class="playback-toggle" type="button" data-clip-play aria-label="Play" title="Play"></button>
+              <span class="local-status sr-only" role="status"></span>
+            </div>
+          </div>
+          <div class="edit-copy">
+            <h3 id="archive-fc455e73-title">Purple pigeon</h3>
+            <p class="edit-prompt"><strong>Prompt.</strong> a pigeon with vivid purple feathers walking on a brick pavement, photorealistic, consistent appearance</p>
+          </div>
+        </article></div>
+      </div>
+    </section>
+    <section class="content-section tinted" id="comparisons" aria-labelledby="comparison-title">
+      <div class="page-width">
+        <h2 class="section-title" id="comparison-title">Comparisons</h2>
+        <p class="section-intro">The two qualitative cases from the paper, with the original benchmark prompts and archived videos for all eight editing methods. Play or seek the clips together.</p>
+        <div class="compare-tabs" aria-label="Choose a benchmark case">
+          <button type="button" class="choice-button" data-compare-target="comparison-bus" aria-controls="comparison-bus" aria-pressed="true">Double-decker bus</button>
+          <button type="button" class="choice-button" data-compare-target="comparison-can" aria-controls="comparison-can" aria-pressed="false">Soda can</button>
+        </div>
+        
+    <section class="compare-case" id="comparison-bus" data-sync="comparison" aria-labelledby="case-bus-title">
+      <h3 id="case-bus-title">Double-decker bus</h3>
+      <p class="compare-prompt"><strong>Benchmark prompt.</strong> a vivid purple double-decker bus driving along a rainy city street, photorealistic, consistent appearance</p>
+      <div class="sync-controls compare-transport">
+        <button class="transport-button" type="button" data-play>Play</button>
+        <label class="sr-only" for="compare-bus-seek">Seek all comparison videos</label>
+        <input id="compare-bus-seek" type="range" min="0" max="39" value="0" step="1">
+        <span class="frame-counter" aria-label="Playback frame">1 / 40</span>
+        <span class="local-status sr-only" role="status"></span>
+      </div>
+      <div class="compare-grid"><figure class="compare-tile"><video src="static/videos/comparison/mx200ayz/input.mp4" poster="static/videos/comparison/mx200ayz/input.webp" width="512" height="512" aria-label="Double-decker bus / Input video" preload="none" muted playsinline loop controls ></video><figcaption>Input video</figcaption></figure>
+<figure class="compare-tile is-eclipse"><video src="static/videos/comparison/mx200ayz/ours_global.mp4" poster="static/videos/comparison/mx200ayz/ours_global.webp" width="512" height="512" aria-label="Double-decker bus / ECLIPSE" preload="none" muted playsinline loop controls ></video><figcaption>ECLIPSE</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/mx200ayz/Tokenflow.mp4" poster="static/videos/comparison/mx200ayz/Tokenflow.webp" width="512" height="512" aria-label="Double-decker bus / TokenFlow" preload="none" muted playsinline loop controls ></video><figcaption>TokenFlow</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/mx200ayz/Anyv2v.mp4" poster="static/videos/comparison/mx200ayz/Anyv2v.webp" width="512" height="512" aria-label="Double-decker bus / AnyV2V" preload="none" muted playsinline loop controls ></video><figcaption>AnyV2V</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/mx200ayz/vidtome.mp4" poster="static/videos/comparison/mx200ayz/vidtome.webp" width="512" height="512" aria-label="Double-decker bus / VidToMe" preload="none" muted playsinline loop controls ></video><figcaption>VidToMe</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/mx200ayz/pix2video.mp4" poster="static/videos/comparison/mx200ayz/pix2video.webp" width="512" height="512" aria-label="Double-decker bus / Pix2Video" preload="none" muted playsinline loop controls ></video><figcaption>Pix2Video</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/mx200ayz/rave.mp4" poster="static/videos/comparison/mx200ayz/rave.webp" width="512" height="512" aria-label="Double-decker bus / RAVE" preload="none" muted playsinline loop controls ></video><figcaption>RAVE</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/mx200ayz/rerender.mp4" poster="static/videos/comparison/mx200ayz/rerender.webp" width="512" height="512" aria-label="Double-decker bus / Rerender-A-Video" preload="none" muted playsinline loop controls ></video><figcaption>Rerender-A-Video</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/mx200ayz/uniedit_flow.mp4" poster="static/videos/comparison/mx200ayz/uniedit_flow.webp" width="512" height="512" aria-label="Double-decker bus / UniEdit-Flow" preload="none" muted playsinline loop controls ></video><figcaption>UniEdit-Flow</figcaption></figure></div>
+    </section>
+        
+    <section class="compare-case" id="comparison-can" data-sync="comparison" aria-labelledby="case-can-title">
+      <h3 id="case-can-title">Soda can</h3>
+      <p class="compare-prompt"><strong>Benchmark prompt.</strong> a vivid purple soda can on a table beside other cans and a white jug, photorealistic, consistent appearance</p>
+      <div class="sync-controls compare-transport">
+        <button class="transport-button" type="button" data-play>Play</button>
+        <label class="sr-only" for="compare-can-seek">Seek all comparison videos</label>
+        <input id="compare-can-seek" type="range" min="0" max="39" value="0" step="1">
+        <span class="frame-counter" aria-label="Playback frame">1 / 40</span>
+        <span class="local-status sr-only" role="status"></span>
+      </div>
+      <div class="compare-grid"><figure class="compare-tile"><video src="static/videos/comparison/xdn9rivg/input.mp4" poster="static/videos/comparison/xdn9rivg/input.webp" width="512" height="512" aria-label="Soda can / Input video" preload="none" muted playsinline loop controls ></video><figcaption>Input video</figcaption></figure>
+<figure class="compare-tile is-eclipse"><video src="static/videos/comparison/xdn9rivg/ours_global.mp4" poster="static/videos/comparison/xdn9rivg/ours_global.webp" width="512" height="512" aria-label="Soda can / ECLIPSE" preload="none" muted playsinline loop controls ></video><figcaption>ECLIPSE</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/xdn9rivg/Tokenflow.mp4" poster="static/videos/comparison/xdn9rivg/Tokenflow.webp" width="512" height="512" aria-label="Soda can / TokenFlow" preload="none" muted playsinline loop controls ></video><figcaption>TokenFlow</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/xdn9rivg/Anyv2v.mp4" poster="static/videos/comparison/xdn9rivg/Anyv2v.webp" width="512" height="512" aria-label="Soda can / AnyV2V" preload="none" muted playsinline loop controls ></video><figcaption>AnyV2V</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/xdn9rivg/vidtome.mp4" poster="static/videos/comparison/xdn9rivg/vidtome.webp" width="512" height="512" aria-label="Soda can / VidToMe" preload="none" muted playsinline loop controls ></video><figcaption>VidToMe</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/xdn9rivg/pix2video.mp4" poster="static/videos/comparison/xdn9rivg/pix2video.webp" width="512" height="512" aria-label="Soda can / Pix2Video" preload="none" muted playsinline loop controls ></video><figcaption>Pix2Video</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/xdn9rivg/rave.mp4" poster="static/videos/comparison/xdn9rivg/rave.webp" width="512" height="512" aria-label="Soda can / RAVE" preload="none" muted playsinline loop controls ></video><figcaption>RAVE</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/xdn9rivg/rerender.mp4" poster="static/videos/comparison/xdn9rivg/rerender.webp" width="512" height="512" aria-label="Soda can / Rerender-A-Video" preload="none" muted playsinline loop controls ></video><figcaption>Rerender-A-Video</figcaption></figure>
+<figure class="compare-tile"><video src="static/videos/comparison/xdn9rivg/uniedit_flow.mp4" poster="static/videos/comparison/xdn9rivg/uniedit_flow.webp" width="512" height="512" aria-label="Soda can / UniEdit-Flow" preload="none" muted playsinline loop controls ></video><figcaption>UniEdit-Flow</figcaption></figure></div>
+    </section>
+      </div>
+    </section>
+    <section class="content-section reading-width" id="bibtex" aria-labelledby="bibtex-title">
+      <h2 class="section-title" id="bibtex-title">BibTeX</h2>
+      <div class="citation-box">
+        <div class="citation-tools"><span class="copy-status" role="status"></span><button type="button" class="copy-button">Copy BibTeX</button></div>
+        <pre><code id="citation-text">@misc{qu_eclipse,
+  title  = {Out of the ECLIPSE: Maintaining Edited Target Appearance Across Disappearance Interval},
+  author = {Qu, Bingzheng and Jiang, Junpeng and Bai, Xuefeng and Chen, Kehai}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="page-width"><p>Page adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, with video presentation inspired by <a href="https://diffusion-tokenflow.github.io/">TokenFlow</a>. Page layout licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div>
+  </footer>
+</body>
+</html>
